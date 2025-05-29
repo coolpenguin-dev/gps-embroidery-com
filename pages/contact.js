@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import JotFormReact from "jotform-react";
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,21 +14,6 @@ const Contact = () => {
   const [status, setStatus] = useState("Submit");
   const [success, setSuccess] = useState(null);
 
-  async function handleOnSubmit(e) {
-    e.preventDefault();
-
-    const formData = {};
-    Array.from(e.currentTarget.elements).forEach((field) => {
-      if (!field.name) return;
-      formData[field.name] = field.value;
-    });
-    await fetch("/api/mail", {
-      method: "post",
-      body: JSON.stringify(formData),
-    });
-    console.log("Testing form build");
-    console.log(formData);
-  }
   return (
     <>
       <Head>
@@ -62,63 +48,12 @@ const Contact = () => {
 
             {/* Form */}
             <div>
-              <form method="post" onSubmit={handleOnSubmit}>
-                <label htmlFor="name" className="flex mb-2">
-                  <div className="flex-grow">
-                    <label htmlFor="name">Name:</label>
-                  </div>
-                </label>
-
-                <input
-                  type="text"
-                  placeholder="John Smith"
-                  ref={nameElement}
-                  className="mt-2 mb-8"
-                  required
-                  name="name"
-                />
-
-                <label className="flex mb-2">
-                  <div className="flex-grow">
-                    <label htmlFor="email">Email:</label>
-                  </div>
-                </label>
-
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="john@smith.com"
-                  ref={emailElement}
-                  className="mt-2 mb-8"
-                  required
-                />
-
-                <label className="flex mb-2">
-                  <div className="flex-grow">
-                    <label htmlFor="message">Message:</label>
-                  </div>
-                </label>
-
-                <textarea
-                  type="text"
-                  name="message"
-                  className="mt-2 h-36"
-                  ref={messageElement}
-                  required
-                />
-
-                <button
-                  type="submit"
-                  className="mt-4 bg-gray-200 btn-md hover:bg-gray-300"
-                >
-                  {status}
-                </button>
-              </form>
+              <JotFormReact formURL="https://form.jotform.com/212063708000036" />
             </div>
           </div>
 
           {/* LIZZIE'S ADDRESS */}
-          <div className="w-full pt-8 md:w-1/3">
+          <div className="w-full pt-8 md:pt-0 md:w-1/3">
             <p>
               If you would like to produce your own GPS Embroidery, or have any
               enquiries about the project please do get in touch with me via the
